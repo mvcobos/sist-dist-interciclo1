@@ -1,0 +1,14 @@
+services:
+  procesador:
+    build: ./procesador
+    expose:
+      - "8080"
+
+  entrada:
+    build: ./entrada
+    environment:
+      PROCESADOR_URL: http://procesador:8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      - procesador
